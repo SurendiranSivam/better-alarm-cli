@@ -23,6 +23,19 @@ The goal was not merely to build an alarm clock, but to showcase how ambiguous r
 - Structured Logging
 - Backup & Recovery Support
 
+## Validation
+
+This project was validated in a clean environment using:
+
+- Python 3.11
+- Fresh virtual environment
+- `pip install .`
+- `pip install -e ".[dev]"`
+- `pytest`
+- `better-alarm --help`
+
+This ensures the repository can be cloned and evaluated without relying on local machine state.
+
 ## Engineering Philosophy
 - **Pragmatism over Ceremony**: Uses standard library `@dataclass` and JSON over Pydantic and SQLite.
 - **Explicit Decisions**: Architecture choices are documented in `docs/tradeoffs.md` and `docs/adr/`.

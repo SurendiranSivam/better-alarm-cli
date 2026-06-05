@@ -28,7 +28,7 @@ service = AlarmService(storage)
 @app.command()
 def add(time_str: str = typer.Argument(..., help="Time (e.g. '10am', 'in 15m')"), 
         category: str = typer.Option("General", "--category", "-c", help="Category of the alarm")):
-    """Add a new alarm."""
+    """Create a new alarm."""
     alarm = service.add_alarm(time_str, category)
     if alarm:
         console.print(f"[green]Success![/green] Alarm added for [bold]{alarm.time.strftime('%Y-%m-%d %H:%M:%S')}[/bold] in category '{alarm.category}'.")
@@ -37,7 +37,7 @@ def add(time_str: str = typer.Argument(..., help="Time (e.g. '10am', 'in 15m')")
 
 @app.command()
 def list():
-    """List all scheduled alarms."""
+    """List alarms."""
     alarms = service.list_alarms()
     if not alarms:
         console.print("No alarms scheduled.")
@@ -60,7 +60,7 @@ def list():
 
 @app.command()
 def disable(alarm_id: str):
-    """Disable an active alarm."""
+    """Disable an alarm."""
     if service.toggle_alarm(alarm_id, False):
         console.print(f"[green]Success![/green] Alarm {alarm_id} disabled.")
     else:
@@ -68,7 +68,7 @@ def disable(alarm_id: str):
 
 @app.command()
 def enable(alarm_id: str):
-    """Enable a disabled alarm."""
+    """Enable an alarm."""
     if service.toggle_alarm(alarm_id, True):
         console.print(f"[green]Success![/green] Alarm {alarm_id} enabled.")
     else:
@@ -76,7 +76,7 @@ def enable(alarm_id: str):
 
 @app.command()
 def delete(alarm_id: str):
-    """Delete an alarm."""
+    """Remove an alarm."""
     if service.delete_alarm(alarm_id):
         console.print(f"[green]Success![/green] Alarm {alarm_id} deleted.")
     else:
@@ -84,7 +84,7 @@ def delete(alarm_id: str):
 
 @app.command()
 def snooze(alarm_id: str, minutes: int = typer.Option(5, "--minutes", "-m", help="Minutes to snooze")):
-    """Snooze a triggered alarm."""
+    """Snooze an alarm."""
     alarm = service.snooze_alarm(alarm_id, minutes)
     if alarm:
         console.print(f"[green]Success![/green] Alarm snoozed to [bold]{alarm.time.strftime('%H:%M:%S')}[/bold].")
@@ -93,7 +93,7 @@ def snooze(alarm_id: str, minutes: int = typer.Option(5, "--minutes", "-m", help
 
 @app.command()
 def explain():
-    """Explain the underlying architecture and tradeoffs."""
+    """Show architecture decisions."""
     console.print("\n[bold cyan]Current Configuration[/bold cyan]")
     console.print("\n[bold]Storage:[/bold]")
     console.print("JSON file persistence")
@@ -111,7 +111,7 @@ def explain():
 
 @app.command()
 def doctor():
-    """Run a health check on the alarm system."""
+    """Run health diagnostics."""
     console.print("\n[bold cyan]Running Health Check...[/bold cyan]\n")
     
     try:
@@ -140,7 +140,7 @@ def doctor():
 
 @app.command()
 def start():
-    """Start the background scheduler to trigger alarms."""
+    """Start scheduler."""
     console.print("[blue]Starting Better Alarm Scheduler...[/blue]")
     console.print("Press Ctrl+C to stop.")
     scheduler = Scheduler(service)
