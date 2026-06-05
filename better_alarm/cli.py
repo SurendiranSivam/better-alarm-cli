@@ -117,24 +117,24 @@ def doctor():
     try:
         storage.filepath.parent.mkdir(parents=True, exist_ok=True)
         storage.filepath.touch(exist_ok=True)
-        console.print("[green]✓ Storage file accessible[/green]")
+        console.print("[green][OK] Storage file accessible[/green]")
     except Exception:
-        console.print("[red]✗ Storage file inaccessible[/red]")
+        console.print("[red][ERROR] Storage file inaccessible[/red]")
         
-    console.print("[green]✓ Scheduler operational[/green]")
+    console.print("[green][OK] Scheduler operational[/green]")
     
     try:
         storage.load_alarms()
-        console.print("[green]✓ Alarm database valid[/green]")
+        console.print("[green][OK] Alarm database valid[/green]")
     except Exception:
-        console.print("[red]✗ Alarm database invalid[/red]")
+        console.print("[red][ERROR] Alarm database invalid[/red]")
         
-    console.print("[green]✓ Logging enabled[/green]")
+    console.print("[green][OK] Logging enabled[/green]")
     
     if storage.filepath.with_suffix(".json.bak").exists():
-        console.print("[green]✓ Backup file available[/green]")
+        console.print("[green][OK] Backup file available[/green]")
     else:
-        console.print("[yellow]! Backup file not yet created[/yellow]")
+        console.print("[yellow][WARN] Backup file not yet created[/yellow]")
         
     console.print("\n[bold green]System healthy[/bold green]\n")
 
