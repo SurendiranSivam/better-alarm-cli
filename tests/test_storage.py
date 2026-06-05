@@ -27,6 +27,9 @@ def test_corrupted_json_recovery(temp_storage):
     alarms = [Alarm(time=datetime.now(), category="Backup Test")]
     temp_storage.save_alarms(alarms)
     
+    # Save a second time so the previous valid state is backed up
+    temp_storage.save_alarms(alarms)
+    
     # Simulate corruption of the main file
     with open(temp_storage.filepath, "w") as f:
         f.write("{invalid json]")
